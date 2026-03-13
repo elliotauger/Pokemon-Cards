@@ -1,0 +1,223 @@
+[gd_scene load_steps=17 format=3 uid="uid://swing_scene_001"]
+
+[ext_resource type="Script" path="res://scripts/swing_mechanic.gd" id="1_script"]
+[ext_resource type="Shader" path="res://shaders/fairway.gdshader" id="2_fairway_shader"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fairway"]
+shader = ExtResource("2_fairway_shader")
+shader_parameter/base_color = Color(0.15, 0.55, 0.12, 1)
+shader_parameter/stripe_color = Color(0.12, 0.48, 0.1, 1)
+shader_parameter/stripe_width = 3.0
+shader_parameter/stripe_sharpness = 8.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fairway"]
+size = Vector2(60, 300)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sky"]
+albedo_color = Color(0.45, 0.72, 0.95, 1)
+emission_enabled = true
+emission = Color(0.45, 0.72, 0.95, 1)
+emission_energy_multiplier = 0.3
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_sky"]
+size = Vector2(200, 200)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glove"]
+albedo_color = Color(0.92, 0.92, 0.92, 1)
+roughness = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skin"]
+albedo_color = Color(0.87, 0.72, 0.58, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_shaft"]
+albedo_color = Color(0.7, 0.72, 0.73, 1)
+metallic = 0.8
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_clubhead"]
+albedo_color = Color(0.25, 0.25, 0.28, 1)
+metallic = 0.9
+roughness = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grip"]
+albedo_color = Color(0.15, 0.15, 0.15, 1)
+roughness = 0.95
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ball"]
+albedo_color = Color(0.97, 0.97, 0.97, 1)
+roughness = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
+radius = 0.0213
+height = 0.0426
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tee"]
+albedo_color = Color(0.85, 0.75, 0.55, 1)
+roughness = 0.6
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tee"]
+top_radius = 0.008
+bottom_radius = 0.003
+height = 0.05
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flag_pole"]
+albedo_color = Color(0.6, 0.6, 0.6, 1)
+metallic = 0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_flag"]
+albedo_color = Color(0.9, 0.1, 0.1, 1)
+cull_mode = 2
+
+[node name="SwingScene" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.342, 0.9397, 0, -0.9397, 0.342, 0, 1.7, 0.3)
+fov = 65.0
+near = 0.01
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.25, 0.433, 0, 0.866, 0.5, -0.5, -0.433, 0.75, 0, 10, 0)
+light_energy = 1.2
+shadow_enabled = true
+
+[node name="FillLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, 0.25, -0.433, 0, 0.866, 0.5, 0.5, -0.433, 0.75, 0, 8, 0)
+light_color = Color(0.85, 0.9, 1, 1)
+light_energy = 0.4
+
+[node name="Fairway" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -120)
+mesh = SubResource("PlaneMesh_fairway")
+surface_material_override/0 = SubResource("ShaderMaterial_fairway")
+
+[node name="SkyPlane" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 30, -160)
+mesh = SubResource("PlaneMesh_sky")
+surface_material_override/0 = SubResource("StandardMaterial3D_sky")
+
+[node name="ArmsPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.15)
+
+[node name="LeftArm" type="Node3D" parent="ArmsPivot"]
+
+[node name="LeftUpperArm" type="CSGBox3D" parent="ArmsPivot/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, -0.15, -0.08, -0.02)
+size = Vector3(0.075, 0.22, 0.075)
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="LeftForearm" type="CSGBox3D" parent="ArmsPivot/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, -0.14, -0.22, -0.08)
+size = Vector3(0.07, 0.25, 0.07)
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="LeftHand" type="CSGBox3D" parent="ArmsPivot/LeftArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, -0.1, -0.38, -0.12)
+size = Vector3(0.07, 0.1, 0.06)
+material = SubResource("StandardMaterial3D_glove")
+
+[node name="RightArm" type="Node3D" parent="ArmsPivot"]
+
+[node name="RightUpperArm" type="CSGBox3D" parent="ArmsPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0.15, -0.08, -0.02)
+size = Vector3(0.075, 0.22, 0.075)
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="RightForearm" type="CSGBox3D" parent="ArmsPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0.14, -0.22, -0.08)
+size = Vector3(0.07, 0.25, 0.07)
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="RightHand" type="CSGBox3D" parent="ArmsPivot/RightArm"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0.1, -0.38, -0.12)
+size = Vector3(0.065, 0.09, 0.055)
+material = SubResource("StandardMaterial3D_skin")
+
+[node name="ClubPivot" type="Node3D" parent="ArmsPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.38, -0.12)
+
+[node name="GripSection" type="CSGCylinder3D" parent="ArmsPivot/ClubPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.94, 0.342, 0, -0.342, 0.94, 0, 0.02, 0.01)
+radius = 0.012
+height = 0.15
+material = SubResource("StandardMaterial3D_grip")
+
+[node name="Shaft" type="CSGCylinder3D" parent="ArmsPivot/ClubPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.866, 0.5, 0, -0.5, 0.866, 0.0, -0.38, -0.17)
+radius = 0.005
+height = 0.7
+material = SubResource("StandardMaterial3D_shaft")
+
+[node name="ClubHead" type="CSGBox3D" parent="ArmsPivot/ClubPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, -0.72, -0.37)
+size = Vector3(0.08, 0.02, 0.06)
+material = SubResource("StandardMaterial3D_clubhead")
+
+[node name="Ball" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.07, -0.15)
+
+[node name="BallMesh" type="MeshInstance3D" parent="Ball"]
+mesh = SubResource("SphereMesh_ball")
+surface_material_override/0 = SubResource("StandardMaterial3D_ball")
+
+[node name="Tee" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0.025, -0.15)
+
+[node name="TeeMesh" type="MeshInstance3D" parent="Tee"]
+mesh = SubResource("CylinderMesh_tee")
+surface_material_override/0 = SubResource("StandardMaterial3D_tee")
+
+[node name="Flag" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -200)
+
+[node name="Pole" type="CSGCylinder3D" parent="Flag"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+radius = 0.02
+height = 2.4
+material = SubResource("StandardMaterial3D_flag_pole")
+
+[node name="FlagCloth" type="CSGBox3D" parent="Flag"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.2, 0)
+size = Vector3(0.4, 0.25, 0.01)
+material = SubResource("StandardMaterial3D_flag")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="ShotLabel" type="Label" parent="UI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 40.0
+offset_right = 200.0
+offset_bottom = 90.0
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Drag right to swing"
+
+[node name="TempoBar" type="ProgressBar" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -120.0
+offset_right = 150.0
+offset_bottom = -90.0
+value = 0.0
+show_percentage = false
+
+[node name="PowerLabel" type="Label" parent="UI"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -80.0
+offset_right = 100.0
+offset_bottom = -50.0
+horizontal_alignment = 1
+text = ""
